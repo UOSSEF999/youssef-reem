@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Youssef &amp; Reem · You've been invited</title>
+<meta name="description" content="دعوة عقد قران يوسف وريم · الجمعة ١ يناير ٢٠٢٧ · فندق رومانس، الإسكندرية">
+<meta name="theme-color" content="#14110f">
+<link rel="preload" as="video" href="a/opening.mp4">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ink:#3c3532;--soft:#7b706b;--gold:#a8894e;--rose:#b98c8c;--ivory:#fffdf8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Amiri,serif;color:var(--ink);background:#14110f;overflow-x:hidden}
+body.locked{overflow:hidden;height:100svh}
+body::before{content:"";position:fixed;inset:-20px;background:url(a/bg.jpg) center/cover;z-index:-1}
+.en{font-family:Cinzel,serif}
+
+/* ===== the film ===== */
+#intro{position:fixed;inset:0;z-index:50;background:#0e0c0b;overflow:hidden;transition:opacity .7s ease}
+#intro::before{content:"";position:absolute;inset:-40px;background:url(a/first.jpg) center/cover;filter:blur(28px) brightness(.55);transform:scale(1.1)}
+#intro.fade{opacity:0;pointer-events:none}
+.stage{position:absolute;left:50%;top:50%;height:100svh;width:56.25svh;transform:translate(-50%,-50%);transform-origin:0 0;container-type:size;will-change:transform}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;background:#0e0c0b}
+.envtext{position:absolute;left:30%;top:39.2%;width:36%;text-align:center;transform:rotate(-3.2deg);color:#4e4b48;font-family:Cinzel,serif;font-weight:400;font-size:2.15cqh;line-height:1.28;letter-spacing:.03em;transition:opacity .45s ease;pointer-events:none;direction:ltr}
+.envtext small{display:block;margin-top:2.6cqh;font-family:Amiri,serif;font-size:1.55cqh;letter-spacing:0;text-decoration:underline;text-underline-offset:.25em;color:#55514d}
+.ring{position:absolute;left:51.8%;top:59.4%;width:10cqw;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;transition:opacity .3s}
+.ring::before,.ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,236,190,.9);animation:ping 2.4s ease-out infinite}
+.ring::after{animation-delay:1.2s}
+@keyframes ping{0%{transform:scale(.8);opacity:.9}100%{transform:scale(2);opacity:0}}
+/* text that lands on the blank card at the end of the film (same layout as the hero card) */
+.cardbox{position:absolute;left:31.5%;top:22.1%;width:37.9%;height:30.2%;container-type:inline-size;opacity:0;transition:opacity 1.1s ease}
+.cardbox.on{opacity:1}
+.ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#1f1b19;direction:ltr}
+.ct .bs{font-family:Amiri,serif;font-size:6.6cqw;color:var(--soft);margin-bottom:3cqw;direction:rtl}
+.ct .nm{font-family:Cinzel,serif;font-weight:600;font-size:15.5cqw;line-height:1.08;letter-spacing:.02em}
+.ct .ag{font-family:'Pinyon Script',cursive;font-size:13cqw;line-height:1;margin:1.5cqw 0 .5cqw;color:#3a332f}
+.ct .mr{font-family:Cinzel,serif;font-weight:700;font-size:13.5cqw;letter-spacing:.04em;line-height:1.1}
+.ct .rule{width:34cqw;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:4.5cqw 0 3.5cqw}
+.ct .dt{font-family:Cinzel,serif;font-size:6.2cqw;letter-spacing:.18em;color:#5b524d}
+.ct .ar{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:9cqw;color:var(--rose);margin-top:2.5cqw;direction:rtl}
+.ui{position:absolute;left:0;right:0;text-align:center;color:#fff;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.6);transition:opacity .5s ease;pointer-events:none}
+.ui.top{top:calc(16px + env(safe-area-inset-top));font-size:17px;opacity:.9}
+.ui.bot{bottom:calc(26px + env(safe-area-inset-bottom))}
+.ui.bot b{display:block;font-weight:400;font-size:18px}
+.ui.bot small{font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;opacity:.85}
+.tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;z-index:4;-webkit-tap-highlight-color:transparent}
+#intro.playing .envtext,#intro.playing .ui,#intro.playing .ring{opacity:0}
+.skip{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:18px;z-index:5;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.25);color:#fff;font:13px Cinzel,serif;letter-spacing:.2em;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .5s}
+#intro.playing .skip{opacity:.75;pointer-events:auto}
+
+/* ===== website ===== */
+#site{opacity:0;transition:opacity .9s ease}
+#site.on{opacity:1}
+.col{max-width:470px;margin:0 auto;padding:0 14px}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 0 20px}
+.lace{position:relative;border:22px solid transparent;border-image:url(a/lace.png) 96 fill / 22px round;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.lace::before{content:"";position:absolute;inset:-3px;border:2px dashed #3b3634;opacity:.75;pointer-events:none}
+.herocard{width:min(84vw,400px)}
+.herocard .inner{position:relative;width:100%;aspect-ratio:409/580;container-type:inline-size}
+.cue{margin-top:22px;color:#f4efe6;text-align:center;font-size:15px;opacity:.85}
+.cue i{display:block;width:18px;height:18px;margin:8px auto 0;border-left:1.5px solid #f4efe6;border-bottom:1.5px solid #f4efe6;transform:rotate(-45deg);animation:dn 1.8s ease-in-out infinite}
+@keyframes dn{0%,100%{transform:translateY(0) rotate(-45deg);opacity:.5}50%{transform:translateY(6px) rotate(-45deg);opacity:1}}
+
+.card{margin:0 0 34px;color:var(--ink);text-align:center}
+.card .in{padding:22px 10px 16px}
+.kick{font-family:Cinzel,serif;font-size:11px;letter-spacing:.32em;color:var(--gold)}
+.ttl{font-family:'Pinyon Script',cursive;font-size:44px;line-height:1.05;color:#2e2826;direction:ltr}
+.sub{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:21px;color:var(--rose);margin:2px 0 12px}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto}
+.orn::before,.orn::after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.orn img{width:30px}
+p{margin:0}
+.lead{font-size:18px;line-height:1.85}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 4px 4px;direction:rtl}
+.cd div{padding:10px 0 6px;border-top:1px solid rgba(168,137,78,.5);border-bottom:1px solid rgba(168,137,78,.5)}
+.cd b{display:block;font-family:Cinzel,serif;font-weight:600;font-size:30px;line-height:1.05;color:#2e2826}
+.cd span{font-size:13px;color:var(--soft)}
+.big{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:26px;line-height:1.35}
+.when{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0 4px;direction:rtl}
+.when .d{font-family:Cinzel,serif;font-weight:700;font-size:58px;line-height:1;color:#2e2826}
+.when .s{font-size:17px;line-height:1.4;border-top:1px solid rgba(168,137,78,.55);border-bottom:1px solid rgba(168,137,78,.55);padding:6px 8px}
+.muted{font-size:14px;color:var(--soft)}
+.who{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:start;margin-top:6px}
+.who .r{font-size:13px;color:var(--soft)}
+.who .f{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:22px;line-height:1.3;margin:2px 0 10px}
+.who .c{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:36px;line-height:1.1;color:var(--rose)}
+.who .c i{display:block;font-family:Cinzel,serif;font-style:normal;font-weight:600;font-size:11px;letter-spacing:.24em;color:var(--gold)}
+.who .amp{font-family:'Pinyon Script',cursive;font-size:48px;color:var(--gold);padding-top:44px;line-height:1}
+.ayah{font-size:18px;line-height:2}
+.prog{list-style:none;margin:6px 0 0;padding:0;text-align:start}
+.prog li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px dotted rgba(168,137,78,.7)}
+.prog li:last-child{border-bottom:0}
+.prog .dot{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold);margin:auto}
+.prog li:first-child .dot{background:var(--gold)}
+.prog .t{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:20px;line-height:1.25}
+.prog .t span{display:block;font-family:Cinzel,serif;font-weight:400;font-size:10.5px;letter-spacing:.18em;color:var(--soft)}
+.prog .w{font-size:15px;color:var(--rose)}
+.vn{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:30px;line-height:1.2}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--gold);color:var(--ink);text-decoration:none;font:inherit;font-size:16px;background:transparent;cursor:pointer}
+.btn.solid{background:#2e2826;color:#f6efe2;border-color:#2e2826}
+form{text-align:start;margin-top:6px}
+.line{display:block;font-size:14px;color:var(--soft)}
+.line input{display:block;width:100%;border:0;border-bottom:1px solid #bcaea4;background:transparent;font:inherit;font-size:18px;color:var(--ink);padding:8px 2px;border-radius:0}
+.line input:focus{outline:0;border-bottom-color:var(--gold)}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 8px}
+.ch label{position:relative;cursor:pointer}
+.ch input{position:absolute;opacity:0}
+.ch span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;padding:6px;border:1px solid rgba(168,137,78,.6);font-size:16px;line-height:1.25;text-align:center}
+.ch span i{font-family:Cinzel,serif;font-style:normal;font-size:10px;letter-spacing:.14em;color:var(--soft)}
+.ch input:checked+span{background:#2e2826;color:#f6efe2;border-color:#2e2826}
+.ch input:checked+span i{color:#d9c9a6}
+.ch input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.cnt{display:flex;align-items:center;justify-content:space-between;margin:10px 0;font-size:16px}
+.cnt div{display:flex;align-items:center;gap:6px;direction:ltr}
+.cnt button{width:44px;height:44px;border:1px solid rgba(168,137,78,.6);border-radius:50%;background:transparent;font-size:20px;color:var(--ink);cursor:pointer}
+.cnt output{min-width:34px;text-align:center;font-family:Cinzel,serif;font-weight:600;font-size:22px}
+.wa{width:100%;margin-top:12px}
+.err{color:#9a4f4f;font-size:14px;min-height:1.4em;margin-top:6px;text-align:center}
+.thanks{display:none}
+.sent .thanks{display:block}
+.sent form{display:none}
+.end{padding:20px 0 calc(120px + env(safe-area-inset-bottom));text-align:center;color:#f6efe2}
+.end img{width:96px;margin:0 auto 10px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.end .n{font-family:'Pinyon Script',cursive;font-size:52px;direction:ltr}
+.end p{font-size:18px;margin-top:4px}
+.end small{display:block;margin-top:8px;font-family:Cinzel,serif;font-size:11px;letter-spacing:.3em;opacity:.8;direction:ltr}
+.music{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(20,17,15,.6);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.music .bars{display:flex;align-items:flex-end;gap:3px;height:16px}
+.music .bars i{width:3px;height:5px;background:#f3e6c8;border-radius:2px}
+.music.playing .bars i{animation:eq 1s ease-in-out infinite}
+.music.playing .bars i:nth-child(2){animation-delay:.2s}.music.playing .bars i:nth-child(3){animation-delay:.4s}.music.playing .bars i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
+.music[hidden]{display:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.seen{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="intro">
+  <div class="stage" id="stage">
+    <video id="vid" src="a/opening.mp4" poster="a/first.jpg" playsinline webkit-playsinline preload="auto"></video>
+    <div class="envtext" aria-hidden="true">YOU'VE BEEN<br>INVITED<small>Tap to open</small></div>
+    <span class="ring"></span>
+    <div class="cardbox" id="cardbox"><div class="ct">
+      <div class="bs">بسم الله الرحمن الرحيم</div>
+      <div class="nm">YOUSSEF<br>&amp; REEM</div>
+      <div class="ag">are getting</div>
+      <div class="mr">MARRIED!</div>
+      <div class="rule"></div>
+      <div class="dt">01 · 01 · 2027</div>
+    </div></div>
+  </div>
+  <div class="ui top">بسم الله الرحمن الرحيم</div>
+  <div class="ui bot"><b>اضغط على الختم لفتح الدعوة</b><small>TAP THE SEAL</small></div>
+  <button class="tap" id="tap" aria-label="افتح الدعوة · Open the invitation"></button>
+  <button class="skip" id="skip" type="button">SKIP</button>
+</div>
+
+<main id="site" aria-label="Youssef & Reem invitation">
+  <div class="col">
+    <section class="hero">
+      <div class="lace herocard"><div class="inner" id="target"><div class="ct">
+        <div class="bs">بسم الله الرحمن الرحيم</div>
+        <div class="nm">YOUSSEF<br>&amp; REEM</div>
+        <div class="ag">are getting</div>
+        <div class="mr">MARRIED!</div>
+        <div class="rule"></div>
+        <div class="dt">01 · 01 · 2027</div>
+      </div></div></div>
+      <div class="cue">مرّر لتفاصيل الدعوة<i></i></div>
+    </section>
+
+    <section class="lace card rv"><div class="in">
+      <div class="kick">KATB KETAB</div>
+      <div class="big" style="font-size:34px;margin-top:6px">يوسف &amp; ريم</div>
+      <p class="lead" style="margin-top:6px">بكل الحب ندعوكم لحضور عقد قراننا<br>ومشاركتنا فرحة هذا اليوم المبارك</p>
+      <div class="orn"><img src="a/seal.webp" alt=""></div>
+      <div class="when"><div class="s">الجمعة</div><div class="d">1</div><div class="s">يناير<br>٢٠٢٧</div></div>
+      <p class="muted">الساعة الثالثة عصراً · <span id="hijri"></span></p>
+      <div class="cd" role="timer" aria-live="off"><div><b id="cdd">0</b><span>يوم</span></div><div><b id="cdh">0</b><span>ساعة</span></div><div><b id="cdm">0</b><span>دقيقة</span></div><div><b id="cds">0</b><span>ثانية</span></div></div>
+      <div class="btns"><a class="btn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D9%8A%D9%88%D8%B3%D9%81%20%D9%88%D8%B1%D9%8A%D9%85%20%C2%B7%20Youssef%20%26%20Reem&amp;dates=20270101T130000Z/20270101T170000Z&amp;location=Romance%20Alexandria%20Hotel%2C%20303%20El%20Geish%20Road%2C%20Alexandria&amp;details=Katb%20ketab%20%C2%B7%20Friday%201%20January%202027%2C%203%3A00%20PM">أضف الموعد إلى التقويم</a></div>
+    </div></section>
+
+    <section class="lace card rv"><div class="in">
+      <div class="ttl">Our families</div>
+      <div class="sub">بمباركة عائلتينا</div>
+      <div class="who">
+        <div><div class="r">والد العريس</div><div class="f">ياسر المنزلاوى</div><div class="c">يوسف<i>YOUSSEF</i></div></div>
+        <div class="amp">&amp;</div>
+        <div><div class="r">والد العروس</div><div class="f">محمد ابو عبده</div><div class="c">ريم<i>REEM</i></div></div>
+      </div>
+      <p class="lead" style="margin-top:12px">يتشرفون بدعوتكم لحضور حفل عقد قران نجليهما</p>
+      <div class="orn"><img src="a/seal.webp" alt=""></div>
+      <p class="ayah">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
+      <p class="muted">سورة الروم · ٢١</p>
+    </div></section>
+
+    <section class="lace card rv"><div class="in">
+      <div class="ttl">The afternoon</div>
+      <div class="sub">برنامج الحفل</div>
+      <ol class="prog">
+        <li><span class="dot"></span><div class="t">استقبال الضيوف<span>WELCOME</span></div><span class="w">٣:٠٠ عصراً</span></li>
+        <li><span class="dot"></span><div class="t">عقد القران<span>THE KATB KETAB</span></div><span class="w"></span></li>
+        <li><span class="dot"></span><div class="t">التهاني والتصوير<span>BLESSINGS &amp; PHOTOGRAPHS</span></div><span class="w"></span></li>
+        <li><span class="dot"></span><div class="t">الضيافة<span>REFRESHMENTS</span></div><span class="w"></span></li>
+      </ol>
+    </div></section>
+
+    <section class="lace card rv"><div class="in">
+      <div class="ttl">Where</div>
+      <div class="sub">مكان الحفل</div>
+      <div class="vn">فندق رومانس</div>
+      <div class="en" style="font-size:12px;letter-spacing:.24em;color:var(--soft);margin-top:4px">ROMANCE HOTEL · ALEXANDRIA</div>
+      <p class="lead" style="font-size:16px;margin-top:8px">٣٠٣ طريق الجيش، سابا باشا · كورنيش الإسكندرية</p>
+      <div class="btns"><a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Romance+Alexandria+Hotel+303+El+Geish+Road+Alexandria">افتح في خرائط جوجل</a></div>
+    </div></section>
+
+    <section class="lace card rv" id="reply"><div class="in">
+      <div class="ttl">Kindly reply</div>
+      <div class="sub">تأكيد الحضور</div>
+      <form id="form" novalidate>
+        <label class="line">الاسم<input id="nm" autocomplete="name"></label>
+        <div class="ch">
+          <label><input type="radio" name="att" value="yes" checked><span>سأحضر بإذن الله<i>JOYFULLY ACCEPTS</i></span></label>
+          <label><input type="radio" name="att" value="no"><span>أعتذر عن الحضور<i>REGRETFULLY DECLINES</i></span></label>
+        </div>
+        <div class="cnt" id="cntRow"><span>عدد الحضور</span><div><button type="button" id="dec" aria-label="أقل">−</button><output id="cnt">1</output><button type="button" id="inc" aria-label="أكثر">+</button></div></div>
+        <a class="btn solid wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/">أرسل الرد عبر واتساب</a>
+        <div class="err" id="err"></div>
+      </form>
+      <div class="thanks"><div class="ttl">Thank you</div><p class="lead">وصلنا ردكم، وننتظركم بكل الحب.</p><button class="btn" type="button" id="again" style="margin-top:10px">تعديل الرد</button></div>
+    </div></section>
+
+    <section class="end rv">
+      <img src="a/seal.webp" alt="">
+      <div class="n">Youssef &amp; Reem</div>
+      <p>حضوركم يكتمل به فرحنا</p>
+      <small>01 · 01 · 2027 · ALEXANDRIA</small>
+    </section>
+  </div>
+</main>
+
+<button class="music" id="music" hidden aria-label="الموسيقى"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+
+<script>
+{
+  const RSVP_PHONE = '201514166599';
+  const EVENT = new Date('2027-01-01T15:00:00+02:00');
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const intro = $('intro'), vid = $('vid'), stage = $('stage');
+
+  // background music (soft, after the film)
+  const music = new Audio('a/music.mp3'); music.loop = true; music.preload = 'none'; music.volume = 0;
+  let wantMusic = true;
+  const fadeTo = (target, ms) => {
+    const start = music.volume, t0 = performance.now();
+    const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); music.volume = start + (target - start) * k; if (k < 1) requestAnimationFrame(step); else if (target === 0) music.pause(); };
+    requestAnimationFrame(step);
+  };
+  const startMusic = () => { if (!wantMusic) return; music.play().then(() => { $('music').classList.add('playing'); fadeTo(0.28, 3000); }).catch(() => {}); };
+  $('music').addEventListener('click', () => { if (music.paused) { wantMusic = true; startMusic(); } else { wantMusic = false; $('music').classList.remove('playing'); fadeTo(0, 600); } });
+
+  // ---- film → website
+  let state = 'gate';
+  const showSite = () => {
+    $('site').classList.add('on');
+    document.body.classList.remove('locked');
+    $('music').hidden = false; startMusic();
+  };
+  const zoomIntoCard = () => {
+    if (state === 'zoom' || state === 'done') return; state = 'zoom';
+    $('cardbox').classList.add('on');
+    const src = $('cardbox').getBoundingClientRect(), dst = $('target').getBoundingClientRect(), st = stage.getBoundingClientRect();
+    const s = dst.width / src.width;
+    // stage uses transform-origin 0 0: place the card's top-left onto the target's top-left
+    const tx = dst.left - (st.left + (src.left - st.left) * s);
+    const ty = dst.top - (st.top + (src.top - st.top) * s);
+    stage.style.transition = reduce ? 'none' : 'transform 1.7s cubic-bezier(.62,0,.22,1)';
+    stage.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    $('site').classList.add('on');
+    setTimeout(() => { intro.classList.add('fade'); }, reduce ? 0 : 1250);
+    setTimeout(() => { state = 'done'; intro.remove(); showSite(); }, reduce ? 0 : 2000);
+  };
+  // the stage starts centred with translate(-50%,-50%); freeze that into pixels so the zoom can animate from it
+  const freezeStage = () => { const r = stage.getBoundingClientRect(); stage.style.left = r.left + 'px'; stage.style.top = r.top + 'px'; stage.style.transform = 'translate(0,0) scale(1)'; };
+  const open = () => {
+    if (state !== 'gate') { if (state === 'film') { vid.pause(); revealCard(); } return; }
+    state = 'film'; intro.classList.add('playing'); freezeStage();
+    vid.muted = false; vid.volume = 0.9;
+    vid.play().catch(() => { vid.muted = true; vid.play().catch(() => revealCard()); });
+    music.load();
+  };
+  let cardShown = false;
+  const revealCard = () => { if (cardShown) return; cardShown = true; $('cardbox').classList.add('on'); setTimeout(zoomIntoCard, reduce ? 0 : 1500); };
+  vid.addEventListener('timeupdate', () => { if (vid.currentTime > 6.0) revealCard(); });
+  vid.addEventListener('ended', revealCard);
+  vid.addEventListener('error', () => { if (state === 'film') revealCard(); });
+  $('tap').addEventListener('click', open);
+  $('skip').addEventListener('click', (e) => { e.stopPropagation(); vid.pause(); revealCard(); });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+  // countdown + hijri
+  try { $('hijri').textContent = 'الموافق ' + new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2027, 0, 1, 12)); } catch (e) {}
+  const pad = (n) => String(n).padStart(2, '0');
+  const tick = () => { const s = Math.max(0, Math.floor((EVENT - Date.now()) / 1000)); $('cdd').textContent = Math.floor(s / 86400); $('cdh').textContent = pad(Math.floor(s % 86400 / 3600)); $('cdm').textContent = pad(Math.floor(s % 3600 / 60)); $('cds').textContent = pad(s % 60); };
+  tick(); setInterval(tick, 1000);
+
+  // RSVP via WhatsApp
+  let count = 1;
+  const att = () => document.querySelector('input[name=att]:checked').value;
+  const build = () => {
+    const name = $('nm').value.trim(), yes = att() === 'yes';
+    $('cntRow').style.visibility = yes ? '' : 'hidden';
+    let t = `تأكيد حضور عقد قران يوسف وريم\nالاسم: ${name || '—'}\n`;
+    t += yes ? `سأحضر بإذن الله · عدد الحضور: ${count}` : 'أعتذر عن الحضور';
+    $('wa').href = `https://wa.me/${RSVP_PHONE}?text=${encodeURIComponent(t)}`;
+  };
+  $('inc').addEventListener('click', () => { count = Math.min(8, count + 1); $('cnt').textContent = count; build(); });
+  $('dec').addEventListener('click', () => { count = Math.max(1, count - 1); $('cnt').textContent = count; build(); });
+  $('form').addEventListener('input', build); $('form').addEventListener('change', build);
+  $('form').addEventListener('submit', (e) => e.preventDefault());
+  $('wa').addEventListener('click', (e) => {
+    if (!$('nm').value.trim()) { e.preventDefault(); $('err').textContent = 'من فضلك اكتب اسمك أولاً'; $('nm').focus(); return; }
+    $('err').textContent = ''; build(); setTimeout(() => $('reply').classList.add('sent'), 400);
+  });
+  $('again').addEventListener('click', () => $('reply').classList.remove('sent'));
+  build();
+}
+</script>
+</body>
+</html>
