@@ -29,7 +29,10 @@ input[type=text],input[type=tel],select,textarea{width:100%;min-height:48px;padd
 input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
 textarea{min-height:120px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seatrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preview.lg .pv2{font-size:19px;color:var(--ink)}
+.preview.lg .pv3{font-size:28px}
+.preview .tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--gold);color:#fffaf0;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:40px;padding:4px 12px;border:1px solid var(--gold-l);border-radius:999px;background:rgba(255,255,255,.6);font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fffaf0}
@@ -108,9 +111,9 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
     <input type="text" id="name" placeholder="مثال: أحمد محمود" autocomplete="off" enterkeyhint="done">
     <label class="f">مع (اختياري)</label>
     <div class="chips" id="suffixes"></div>
-    <div class="seatrow" id="seatRow">
-      <label class="f" style="margin:0">عدد المقاعد المخصصة</label>
-      <div class="step"><button type="button" id="sMinus" aria-label="أقل">−</button><output id="seats">2</output><button type="button" id="sPlus" aria-label="أكثر">+</button></div>
+    <div id="sizeRow">
+      <label class="f">حجم الخط في الدعوة</label>
+      <div class="seg" role="group" aria-label="حجم الخط"><button type="button" id="szN" aria-pressed="true">عادي</button><button type="button" id="szL" aria-pressed="false">كبير · لكبار السن</button></div>
     </div>
     <div>
       <div>
@@ -124,7 +127,8 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
       <div class="pv1" id="pv1">You are invited</div>
       <div class="pv2" id="pv2">دعوة خاصة إلى</div>
       <div class="pv3" id="pv">—</div>
-      <div class="pv4" id="pv4" hidden>لحضور عقد قران يوسف على كريمته ريم</div>
+      <div class="pv4" id="pv4" hidden>لحضور عقد قران يوسف و ريم</div>
+      <span class="tag" id="pvTag" hidden>خط كبير</span>
     </div>
 
     <div class="btns">
@@ -145,8 +149,8 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
 
   <section class="card">
     <h2>قائمة كاملة مرة واحدة</h2>
-    <p class="hint">اكتب كل ضيف في سطر. ممكن تضيف الرقم وعدد المقاعد بعد فاصلة:<br><span dir="ltr">أحمد محمود, 01012345678, 4</span></p>
-    <textarea id="bulk" placeholder="أحمد محمود, 01012345678, 4&#10;منى حسن&#10;الدكتور خالد سمير, , 2"></textarea>
+    <p class="hint">اكتب كل ضيف في سطر. ممكن تضيف رقم الواتساب بعد فاصلة:<br><span dir="ltr">أحمد محمود, 01012345678</span><br>حجم الخط المختار فوق بيتطبق على القائمة كلها.</p>
+    <textarea id="bulk" placeholder="أحمد محمود, 01012345678&#10;منى حسن&#10;الدكتور خالد سمير"></textarea>
     <div class="btns">
       <button class="btn solid" type="button" id="bulkGo">جهّز الروابط</button>
       <button class="btn" type="button" id="bulkCsv">انسخ الكل لملف Excel</button>
@@ -170,14 +174,14 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
   const store = { get(k, d) { try { const v = localStorage.getItem('yr_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('yr_' + k, JSON.stringify(v)); } catch (e) {} } };
   const MODE = 'all';   // 'all' = the couple's tool, 'father' = the bride's father's own tool
   const SIDES = {
-    youssef: { label: 'ضيوف يوسف', hint: 'الردود هتوصل على واتساب يوسف', path: 'youssef', seats: true },
-    reem: { label: 'ضيوف ريم', hint: 'الردود هتوصل على واتساب ريم', path: 'reem', seats: true },
-    father: { label: 'ضيوف والد العروس', hint: 'الدعوة باسم المهندس محمد ابو عبده · خط كبير وبدون تأكيد حضور', path: 'invite', seats: false },
+    youssef: { label: 'ضيوف يوسف', hint: 'الردود هتوصل على واتساب يوسف', path: 'youssef', sizes: true },
+    reem: { label: 'ضيوف ريم', hint: 'الردود هتوصل على واتساب ريم', path: 'reem', sizes: true },
+    father: { label: 'ضيوف والد العروس', hint: 'الدعوة باسم المهندس محمد ابو عبده · خط كبير وبدون تأكيد حضور', path: 'invite', sizes: false },
   };
   const TITLES = ['', 'الأستاذ', 'الأستاذة', 'الدكتور', 'الدكتورة', 'المهندس', 'المهندسة', 'السيد', 'السيدة', 'الحاج', 'الحاجة'];
   const SUFFIXES = ['', 'وأسرته الكريمة', 'وأسرتها الكريمة', 'وحرمه', 'والأسرة الكريمة'];
   const DEFAULT_TPL = 'السلام عليكم ورحمة الله 🤍\n{الاسم}\n\nيسعدنا ويشرفنا دعوتكم لحضور عقد قران\nيوسف & ريم\n\nالجمعة ١ يناير ٢٠٢٧ · الساعة الثالثة عصراً\nجراند هاوس لاونج · الإسكندرية\n\nدعوتكم الخاصة من هنا 👇\n{الرابط}\n\nنتشرف بتأكيد حضوركم من داخل الدعوة 🌸';
-  const FATHER_TPL = 'السلام عليكم ورحمة الله 🤍\n{الاسم}\n\nيتشرف المهندس محمد ابو عبده بدعوتكم لحضور عقد قران\nيوسف ياسر المنزلاوى على كريمته ريم\n\nيوم الجمعة ١ يناير ٢٠٢٧ · الساعة الثالثة عصراً\nجراند هاوس لاونج · بحري، الإسكندرية\n\nتفاصيل الدعوة والموقع من هنا 👇\n{الرابط}\n\nحضوركم يسعدنا ويشرفنا 🌸';
+  const FATHER_TPL = 'السلام عليكم ورحمة الله 🤍\n{الاسم}\n\nيتشرف المهندس محمد ابو عبده بدعوتكم لحضور عقد قران\nيوسف و ريم\n\nيوم الجمعة ١ يناير ٢٠٢٧ · الساعة الثالثة عصراً\nجراند هاوس لاونج · بحري، الإسكندرية\n\nتفاصيل الدعوة والموقع من هنا 👇\n{الرابط}\n\nحضوركم يسعدنا ويشرفنا 🌸';
   const tplKey = () => side === 'father' ? 'tpl_father' : 'tpl';
   const defTpl = () => side === 'father' ? FATHER_TPL : DEFAULT_TPL;
 
@@ -185,10 +189,10 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
   const root = location.href.split('?')[0].split('#')[0].replace(/(host|father)\/(index\.html)?$/, '');
   let side = MODE === 'father' ? 'father' : store.get('side', 'youssef');
   if (MODE !== 'father' && side === 'father') side = 'youssef';
-  let title = '', suffix = '', seats = store.get('seats', 2);
+  let title = '', suffix = '', big = store.get('big', false);
   const b64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const fullName = (n, t, s) => [t, n.trim(), s].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
-  const linkFor = (sd, display, n) => root + SIDES[sd].path + '/' + (display ? '?g=' + b64(display) + (n && SIDES[sd].seats ? '&n=' + n : '') : '');
+  const linkFor = (sd, display) => { const q = []; if (display) q.push('g=' + b64(display)); if (big && SIDES[sd].sizes) q.push('big=1'); return root + SIDES[sd].path + '/' + (q.length ? '?' + q.join('&') : ''); };
   const tpl = () => $('tpl').value || defTpl();
   const msgFor = (display, link) => tpl().replace(/\{الاسم\}/g, display || '').replace(/\{الرابط\}/g, link).replace(/\n{3,}/g, '\n\n');
   const digits = (cc, ph) => {
@@ -215,7 +219,7 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
     $('sideY').setAttribute('aria-pressed', s === 'youssef'); $('sideR').setAttribute('aria-pressed', s === 'reem'); if ($('sideF')) $('sideF').setAttribute('aria-pressed', s === 'father');
     $('sideHint').textContent = SIDES[s].hint;
     const fa = s === 'father';
-    $('seatRow').hidden = fa; $('seatRow').style.display = fa ? 'none' : '';
+    $('sizeRow').style.display = fa ? 'none' : '';
     $('pv1').textContent = fa ? 'يتشرف المهندس محمد ابو عبده' : 'You are invited'; $('pv1').classList.toggle('ar', fa);
     $('pv2').textContent = fa ? 'بدعوة' : 'دعوة خاصة إلى'; $('pv4').hidden = !fa;
     $('tpl').value = store.get(tplKey(), defTpl());
@@ -231,19 +235,20 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
 
   $('tpl').addEventListener('input', () => { store.set(tplKey(), $('tpl').value); render(); renderBulk(); });
   $('tplReset').onclick = () => { $('tpl').value = defTpl(); store.set(tplKey(), defTpl()); render(); toast('رجع النص الأصلي'); };
-  $('sMinus').onclick = () => { seats = Math.max(1, seats - 1); store.set('seats', seats); render(); };
-  $('sPlus').onclick = () => { seats = Math.min(20, seats + 1); store.set('seats', seats); render(); };
+  const setBig = (v) => { big = v; store.set('big', v); $('szN').setAttribute('aria-pressed', !v); $('szL').setAttribute('aria-pressed', v); render(); renderBulk(); };
+  $('szN').onclick = () => setBig(false); $('szL').onclick = () => setBig(true);
+  $('szN').setAttribute('aria-pressed', !big); $('szL').setAttribute('aria-pressed', big);
   $('cc').value = store.get('cc', '20'); $('cc').onchange = () => { store.set('cc', $('cc').value); render(); };
   ['name', 'ph'].forEach((id) => $(id).addEventListener('input', render));
 
   let cur = { display: '', link: '', msg: '', to: '' };
   function render() {
     const display = fullName($('name').value, title, suffix);
-    const link = linkFor(side, display, seats);
+    const link = linkFor(side, display);
     const msg = msgFor(display, link);
     const to = digits($('cc').value, $('ph').value);
     cur = { display, link, msg, to };
-    $('seats').textContent = seats;
+    const lg = big && SIDES[side].sizes; $('pvTag').hidden = !lg; document.querySelector('.preview').classList.toggle('lg', lg);
     $('pv').textContent = display || '—';
     $('link').textContent = link;
     $('open').href = link;
@@ -251,7 +256,7 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
     $('sendTxt').textContent = to ? 'أرسل لـ +' + to + ' على واتساب' : 'أرسل على واتساب (اختار الشخص)';
   }
   const need = () => { if (!$('name').value.trim()) { toast('اكتب اسم الضيف الأول'); $('name').focus(); return false; } return true; };
-  const logSent = (display, sd, link) => { const l = store.get('sent', []); l.unshift({ n: display, s: sd, l: link, t: Date.now() }); store.set('sent', l.slice(0, 500)); renderSent(); };
+  const logSent = (display, sd, link) => { const l = store.get('sent', []); l.unshift({ n: display, s: sd, l: link, t: Date.now(), b: /[?&]big=1/.test(link) }); store.set('sent', l.slice(0, 500)); renderSent(); };
   $('send').addEventListener('click', (e) => { if (!need()) { e.preventDefault(); return; } logSent(cur.display, side, cur.link); });
   $('copyMsg').onclick = () => { if (need()) { copy(cur.msg); logSent(cur.display, side, cur.link); } };
   $('copyLink').onclick = () => { if (need()) copy(cur.link); };
@@ -259,14 +264,14 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
 
   // bulk
   let bulkRows = [];
-  const parseBulk = () => $('bulk').value.split(/\n+/).map((l) => l.trim()).filter(Boolean).map((l) => { const p = l.split(/[,،]/).map((x) => x.trim()); return { name: p[0] || '', phone: p[1] || '', seats: Math.min(20, Math.max(0, parseInt(p[2], 10) || 0)) || seats }; }).filter((r) => r.name);
+  const parseBulk = () => $('bulk').value.split(/\n+/).map((l) => l.trim()).filter(Boolean).map((l) => { const p = l.split(/[,،]/).map((x) => x.trim()); return { name: p[0] || '', phone: p[1] || '' }; }).filter((r) => r.name);
   function renderBulk() {
     const ul = $('bulkList'); ul.innerHTML = '';
     bulkRows.forEach((r, i) => {
-      const display = r.name; const link = linkFor(side, display, r.seats); const msg = msgFor(display, link); const to = digits($('cc').value, r.phone);
+      const display = r.name; const link = linkFor(side, display); const msg = msgFor(display, link); const to = digits($('cc').value, r.phone);
       Object.assign(r, { display, link, msg, to });
       const li = document.createElement('li'); if (r.sent) li.className = 'done';
-      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = display; const sm = document.createElement('small'); sm.textContent = (to ? '+' + to + ' · ' : '') + (SIDES[side].seats ? r.seats + ' مقاعد' : '') + (r.sent ? ' · اتبعتت ✓' : ''); nm.appendChild(sm);
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = display; const sm = document.createElement('small'); sm.textContent = (to ? '+' + to + ' · ' : '') + (big && SIDES[side].sizes ? 'خط كبير' : '') + (r.sent ? ' · اتبعتت ✓' : ''); nm.appendChild(sm);
       const a = document.createElement('a'); a.className = 'mini wa'; a.target = '_blank'; a.rel = 'noopener'; a.href = waUrl(to, msg); a.textContent = 'واتساب'; a.onclick = () => { r.sent = true; logSent(display, side, link); setTimeout(renderBulk, 300); };
       const c = document.createElement('button'); c.type = 'button'; c.className = 'mini'; c.textContent = 'نسخ'; c.onclick = () => copy(msg);
       li.append(nm, a, c); ul.appendChild(li);
@@ -274,12 +279,12 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
     $('bulkCount').textContent = bulkRows.length ? bulkRows.length + ' دعوة جاهزة — ' + SIDES[side].label : '';
   }
   $('bulkGo').onclick = () => { bulkRows = parseBulk(); if (!bulkRows.length) { toast('اكتب أسماء الضيوف الأول'); return; } renderBulk(); };
-  $('bulkCsv').onclick = () => { if (!bulkRows.length) bulkRows = parseBulk(), renderBulk(); if (!bulkRows.length) return; const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"'; copy(['الاسم\tالرقم\tالمقاعد\tالرابط', ...bulkRows.map((r) => [r.display, r.to ? '+' + r.to : '', r.seats, r.link].join('\t'))].join('\n')); };
+  $('bulkCsv').onclick = () => { if (!bulkRows.length) bulkRows = parseBulk(), renderBulk(); if (!bulkRows.length) return; const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"'; copy(['الاسم\tالرقم\tالرابط', ...bulkRows.map((r) => [r.display, r.to ? '+' + r.to : '', r.link].join('\t'))].join('\n')); };
 
   function renderSent() {
     const ul = $('sentList'); ul.innerHTML = ''; const l = store.get('sent', []);
     if (!l.length) { const li = document.createElement('li'); li.innerHTML = '<div class="nm" style="color:var(--soft)">لسه مفيش</div>'; ul.appendChild(li); return; }
-    l.slice(0, 200).forEach((x) => { const li = document.createElement('li'); const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = x.n; const sm = document.createElement('small'); sm.textContent = SIDES[x.s] ? SIDES[x.s].label : ''; nm.appendChild(sm); const a = document.createElement('a'); a.className = 'mini'; a.href = x.l; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'فتح'; const c = document.createElement('button'); c.type = 'button'; c.className = 'mini'; c.textContent = 'نسخ الرابط'; c.onclick = () => copy(x.l); li.append(nm, a, c); ul.appendChild(li); });
+    l.slice(0, 200).forEach((x) => { const li = document.createElement('li'); const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = x.n; const sm = document.createElement('small'); sm.textContent = (SIDES[x.s] ? SIDES[x.s].label : '') + (x.b ? ' · خط كبير' : ''); nm.appendChild(sm); const a = document.createElement('a'); a.className = 'mini'; a.href = x.l; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'فتح'; const c = document.createElement('button'); c.type = 'button'; c.className = 'mini'; c.textContent = 'نسخ الرابط'; c.onclick = () => copy(x.l); li.append(nm, a, c); ul.appendChild(li); });
   }
   $('clearSent').onclick = () => { if (confirm('مسح القائمة من هذا الجهاز؟')) { store.set('sent', []); renderSent(); } };
 
