@@ -134,6 +134,11 @@ form{text-align:start;margin-top:6px}
 .line{display:block;font-size:14px;color:var(--soft)}
 .line input{display:block;width:100%;margin-top:2px;padding:10px 2px;border:0;border-bottom:1px solid #c9b99d;border-radius:0;background:transparent;font:inherit;font-size:18px;color:var(--ink)}
 .line input:focus{outline:0;border-bottom-color:var(--gold)}
+.line.wish{margin:4px 0 6px}
+.line.wish span{font-size:13px}
+.line textarea{display:block;width:100%;min-height:92px;margin-top:6px;padding:10px 12px;border:1px solid #c9b99d;border-radius:10px;background:rgba(255,255,255,.55);font:inherit;font-size:17px;line-height:1.7;color:var(--ink);resize:vertical}
+.line textarea:focus{outline:0;border-color:var(--gold)}
+.line textarea::placeholder{color:#a8998b}
 .ch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px}
 .ch label{position:relative;cursor:pointer}
 .ch input{position:absolute;opacity:0}
@@ -274,8 +279,10 @@ body.big{font-size:22px}
 .big .ch span{min-height:76px;font-size:21px}
 .big .ch span i{display:none}
 .big .to,.big .err{font-size:18px}
+.big .line textarea{min-height:110px;font-size:21px}
+.big .line.wish span{font-size:16px}
 .big .end:not(.fend) small{font-size:13px}
-@media (max-width:370px){.big .when{gap:10px}.big .when .s{min-width:76px}.big .when .d{font-size:66px}.big .cd b{font-size:26px}.big .card{padding:70px 18px 60px}}
+@media (max-width:370px){.big .when{gap:10px}.big .when .s{min-width:76px}.big .when .d{font-size:66px}.big .cd b{font-size:26px}.big .card{padding:70px 23px 60px}}
 @media (max-width:360px){
   .card{padding:62px 26px 54px}
   .ttl{font-size:34px;padding:0 12%}
@@ -482,6 +489,8 @@ body.big{font-size:22px}
     const name = $('nm').value.trim(), yes = att() === 'yes';
     let t = `تأكيد حضور عقد قران يوسف وريم\nالاسم: ${name || '—'}\n`;
     t += yes ? 'سأحضر بإذن الله' : 'أعتذر عن الحضور';
+    const wish = $('wish') ? $('wish').value.trim() : '';
+    if (wish) t += `\nالتهنئة: ${wish}`;
     $('wa').href = `https://wa.me/${RSVP_PHONE}?text=${encodeURIComponent(t)}`;
   };
   $('form').addEventListener('input', build); $('form').addEventListener('change', build);
