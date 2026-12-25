@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Youssef and Reem//Katb Ketab//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:katb-ketab-youssef-reem-20270101@uossef999.github.io
+DTSTAMP:20261225T160000Z
+DTSTART:20270101T130000Z
+DTEND:20270101T170000Z
+SUMMARY:عقد قران يوسف وريم · Youssef & Reem
+LOCATION:Grand House Lounge\, beside Kashafa Club\, El Geish Road\, Bahary\, Alexandria
+DESCRIPTION:Katb ketab · Friday 1 January 2027\, 3:00 PM\nhttps://maps.google.com/?cid=3863120381979634165
+URL:https://maps.google.com/?cid=3863120381979634165
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:عقد قران يوسف وريم غداً
+END:VALARM
+END:VEVENT
+END:VCALENDAR
