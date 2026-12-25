@@ -47,7 +47,7 @@ p{margin:0}
 .gtxt{position:absolute;left:8%;right:8%;text-align:center;transition:opacity .6s ease;pointer-events:none}
 .gtxt.t1{top:17%;font-family:'Pinyon Script',cursive;font-size:max(34px,calc(var(--sh) * 6.4 / 100));line-height:1;color:var(--gold);direction:ltr}
 .gtxt.t1.named{top:13%}
-.gtxt.t1 .gname{display:block;margin-top:calc(var(--sh) * .9 / 100);font-family:'Aref Ruqaa',serif;font-weight:700;font-size:max(20px,calc(var(--sh) * 3 / 100));line-height:1.75;color:var(--gold);direction:rtl}
+.gtxt.t1 .gname{display:block;margin-top:calc(var(--sh) * .9 / 100);font-family:'Aref Ruqaa',serif;font-weight:700;font-size:max(20px,calc(var(--sh) * 3 / 100));line-height:1.75;color:var(--gold);direction:rtl;word-spacing:.3em}
 .gtxt.t1 small{display:block;font-family:Amiri,serif;font-size:max(15px,calc(var(--sh) * 2.2 / 100));color:var(--soft);margin-top:calc(var(--sh) * 1.4 / 100);direction:rtl}
 .gtxt.t2{top:65%}
 .gtxt.t2 b{display:block;font-weight:400;font-size:max(16px,calc(var(--sh) * 2.3 / 100));color:var(--ink)}
@@ -167,6 +167,59 @@ form{text-align:start;margin-top:6px}
 .music[hidden]{display:none}
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.seen{opacity:1;transform:none}
+
+/* ───────── large-print version (sent by the bride's father) ───────── */
+body.big{font-size:20px;--ink:#3b312c;--soft:#5d5048}
+.big .eyebrow,.big .vl,.big .prog .t span,.big .gtxt.t2 small,.big .skip{display:none}
+.big .card{padding:70px 24px 60px}
+.big .ttl{font-size:36px}
+.big .sub{font-size:27px;line-height:1.7}
+.big .lead{font-size:21px;line-height:1.9}
+.big .muted{font-size:19px;line-height:1.75}
+.big .when .s{min-width:82px;font-size:20px}
+.big .when .d{font-size:72px}
+.big .cd b{font-size:28px}
+.big .cd span{font-size:16px}
+.big .prog .t{font-size:24px}
+.big .prog .w{font-size:19px}
+.big .vn{font-size:34px}
+.big .btn{min-height:58px;padding:12px 26px;font-size:19px}
+.big .cue{font-size:18px}
+.big .names .en{display:none}
+.big #hijri{display:block}
+.big .lead[style*="font-size"]{font-size:20px!important}
+.big .ayah{font-size:21px;line-height:2}
+.big .names .bs{font-size:max(15px,calc(var(--sh) * 2.05 / 100))}
+.big .names .dt,.big .names .pl{font-size:max(16px,calc(var(--sh) * 2.3 / 100))}
+/* the gate: يتشرف محمد ابو عبده بدعوتكم … */
+.gtxt.t1.fa{top:9%;font-family:Amiri,serif;font-size:max(20px,calc(var(--sh) * 2.9 / 100));line-height:1.6;color:var(--ink);direction:rtl}
+.gtxt.t1.fa.named{top:5.5%}
+.big .stage:not(.playing) .medal,.big .ring{top:50.5%}
+.gtxt.t1.fa .fa2{display:block;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:max(30px,calc(var(--sh) * 5 / 100));line-height:1.6;color:var(--gold)}
+.gtxt.t1.fa small{margin-top:0;font-size:inherit;color:var(--ink)}
+.gtxt.t1.fa .gname{margin-top:0;font-size:max(24px,calc(var(--sh) * 3.6 / 100))}
+.gtxt.t2.fa{top:63.5%}
+.gtxt.t2.fa .tail{display:block;font-size:max(20px,calc(var(--sh) * 2.9 / 100));line-height:1.6;color:var(--ink);margin-bottom:calc(var(--sh) * 6 / 100)}
+.gtxt.t2.fa b{font-size:max(17px,calc(var(--sh) * 2.4 / 100));color:var(--soft)}
+/* the letter card: the classic wording */
+.letter .bsm{padding:0 16%;font-size:19px;line-height:1.7;color:var(--soft)}
+.letter .l1{font-size:21px;line-height:1.8}
+.letter .host{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:34px;line-height:1.7;color:var(--gold)}
+.letter .gst{padding:0 2%;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:26px;line-height:1.75;color:var(--rose);word-spacing:.3em}
+.letter .nm{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:42px;line-height:1.55;color:var(--gold)}
+.letter .nm.g{font-size:32px;word-spacing:.15em}
+.letter .l2{font-size:20px;line-height:1.9}
+/* blessing card */
+.dua{padding:0 2%;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:28px;line-height:1.85;color:var(--ink)}
+.amen{min-width:190px}
+.amen.done{background:transparent;color:var(--gold)}
+.petal{position:fixed;top:-24px;z-index:60;width:15px;height:11px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#f0c9c3,#c98d88);pointer-events:none;animation:fall var(--d) linear forwards}
+@keyframes fall{to{transform:translate(var(--x),112vh) rotate(var(--r));opacity:.25}}
+/* closing note signed by the host */
+.end .sig{margin-top:10px;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:30px;word-spacing:.15em;line-height:1.6;color:var(--gold)}
+.big .end p{font-size:22px;line-height:1.8}
+.big .end small{font-family:Amiri,serif;font-size:18px;letter-spacing:0;direction:rtl}
+.big .end .n{margin-top:18px;font-size:36px}
 @media (max-width:360px){
   .card{padding:62px 26px 54px}
   .ttl{font-size:34px;padding:0 12%}
@@ -220,7 +273,7 @@ form{text-align:start;margin-top:6px}
     <div class="btns"><a class="btn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D8%B9%D9%82%D8%AF%20%D9%82%D8%B1%D8%A7%D9%86%20%D9%8A%D9%88%D8%B3%D9%81%20%D9%88%D8%B1%D9%8A%D9%85%20%C2%B7%20Youssef%20%26%20Reem&amp;dates=20270101T130000Z/20270101T170000Z&amp;location=Grand%20House%20Lounge%2C%20beside%20Kashafa%20Club%2C%20El%20Geish%20Road%2C%20Bahary%2C%20Alexandria&amp;details=Katb%20ketab%20%C2%B7%20Friday%201%20January%202027%2C%203%3A00%20PM%20%C2%B7%20https%3A%2F%2Fmaps.google.com%2F%3Fcid%3D3863120381979634165">أضف الموعد إلى التقويم</a></div>
   </section>
 
-  <section class="card rv">
+    <section class="card rv">
     <img class="cf tr" src="rose-arch/a/corner_tr.webp" alt="" loading="lazy" decoding="async">
     <img class="cf bl" src="rose-arch/a/corner_bl.webp" alt="" loading="lazy" decoding="async">
     <div class="eyebrow">BLESSED BY</div>
@@ -237,7 +290,7 @@ form{text-align:start;margin-top:6px}
     <p class="ayah">﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</p>
     <p class="muted" style="margin-top:6px">سورة الروم · ٢١</p>
   </section>
-
+  
   <section class="card rv">
     <img class="cf tr" src="rose-arch/a/corner_tr.webp" alt="" loading="lazy" decoding="async">
     <img class="cf bl" src="rose-arch/a/corner_bl.webp" alt="" loading="lazy" decoding="async">
@@ -265,7 +318,7 @@ form{text-align:start;margin-top:6px}
     <div class="btns"><a class="btn solid" target="_blank" rel="noopener" href="https://maps.google.com/?cid=3863120381979634165">افتح الموقع على خرائط جوجل</a></div>
   </section>
 
-  <section class="card rv" id="reply">
+    <section class="card rv" id="reply">
     <img class="cf tr" src="rose-arch/a/corner_tr.webp" alt="" loading="lazy" decoding="async">
     <img class="cf bl" src="rose-arch/a/corner_bl.webp" alt="" loading="lazy" decoding="async">
     <div class="eyebrow">R.S.V.P.</div>
@@ -284,14 +337,14 @@ form{text-align:start;margin-top:6px}
     </form>
     <div class="thanks"><div class="ttl">Thank you</div><p class="lead">وصلنا ردكم، وننتظركم بكل الحب.</p><button class="btn" type="button" id="again" style="margin-top:14px">تعديل الرد</button></div>
   </section>
-
-  <section class="end rv">
+  
+    <section class="end rv">
     <img src="rose-arch/a/yr.webp" alt="">
     <div class="n">Youssef &amp; Reem</div>
     <p>حضوركم يكتمل به فرحنا</p>
     <small>01 · 01 · 2027 · ALEXANDRIA</small>
   </section>
-</main>
+  </main>
 
 <button class="music" id="music" hidden aria-label="الموسيقى"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
 
@@ -340,7 +393,7 @@ form{text-align:start;margin-top:6px}
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: 0.1 });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
-  try { $('hijri').textContent = ' · الموافق ' + new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2027, 0, 1, 12)); } catch (e) {}
+  try { $('hijri').textContent = (SIDE === 'father' ? '' : ' · ') + 'الموافق ' + new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(2027, 0, 1, 12)); } catch (e) {}
   const pad = (n) => String(n).padStart(2, '0');
   const tick = () => { const s = Math.max(0, Math.floor((EVENT - Date.now()) / 1000)); $('cdd').textContent = Math.floor(s / 86400); $('cdh').textContent = pad(Math.floor(s % 86400 / 3600)); $('cdm').textContent = pad(Math.floor(s % 3600 / 60)); $('cds').textContent = pad(s % 60); };
   tick(); setInterval(tick, 1000);
@@ -355,9 +408,23 @@ form{text-align:start;margin-top:6px}
   guest = guest.replace(/\s+/g, ' ').trim().slice(0, 80);
   const seats = Math.min(20, Math.max(0, parseInt(q.get('n'), 10) || 0));
   if (guest) {
-    $('t1').classList.add('named'); $('gsub').textContent = 'دعوة خاصة إلى'; $('gname').textContent = guest; $('gname').hidden = false;
-    $('nm').value = guest;
+    $('t1').classList.add('named'); $('gname').textContent = guest; $('gname').hidden = false;
+    $('gsub').textContent = SIDE === 'father' ? 'بدعوة' : 'دعوة خاصة إلى';
+    if ($('lName')) { $('lInv').textContent = 'بدعوة'; $('lName').textContent = guest; $('lName').hidden = false; }
+    if ($('nm')) $('nm').value = guest;
   }
+  if ($('amen')) $('amen').addEventListener('click', () => {
+    const b = $('amen'); b.classList.add('done'); b.textContent = 'تقبّل الله دعاءكم 🤍';
+    if (navigator.vibrate) navigator.vibrate(15);
+    if (reduce) return;
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('i'); p.className = 'petal';
+      p.style.left = (Math.random() * 100) + 'vw'; p.style.animationDelay = (Math.random() * 1.4) + 's';
+      p.style.setProperty('--x', (Math.random() * 140 - 70) + 'px'); p.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); p.style.setProperty('--d', (3.2 + Math.random() * 2.6) + 's');
+      document.body.appendChild(p); setTimeout(() => p.remove(), 7500);
+    }
+  });
+  if ($('form')) {
   const MAXC = seats || 8;
   let count = seats || 1;
   $('cnt').textContent = count;
@@ -379,6 +446,7 @@ form{text-align:start;margin-top:6px}
   });
   $('again').addEventListener('click', () => $('reply').classList.remove('sent'));
   build();
+  }
 }
 </script>
 </body>
