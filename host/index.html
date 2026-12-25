@@ -94,10 +94,9 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
     <p id="hp">اكتب اسم الضيف ← يجهز الرابط الخاص والرسالة ← أرسل على واتساب</p>
   </header>
 
-  <div class="tabs three" id="tabs" role="group" aria-label="ضيوف مين؟">
+  <div class="tabs" id="tabs" role="group" aria-label="ضيوف مين؟">
     <button type="button" id="sideY" aria-pressed="true">ضيوف يوسف</button>
     <button type="button" id="sideR" aria-pressed="false">ضيوف ريم</button>
-    <button type="button" id="sideF" aria-pressed="false">والد العروس</button>
   </div>
   <p class="hint" id="sideHint" style="text-align:center"></p>
 
@@ -125,7 +124,7 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
       <div class="pv1" id="pv1">You are invited</div>
       <div class="pv2" id="pv2">دعوة خاصة إلى</div>
       <div class="pv3" id="pv">—</div>
-      <div class="pv4" id="pv4" hidden>لحضور عقد قران كريمته</div>
+      <div class="pv4" id="pv4" hidden>لحضور عقد قران يوسف على كريمته ريم</div>
     </div>
 
     <div class="btns">
@@ -178,13 +177,15 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
   const TITLES = ['', 'الأستاذ', 'الأستاذة', 'الدكتور', 'الدكتورة', 'المهندس', 'المهندسة', 'السيد', 'السيدة', 'الحاج', 'الحاجة'];
   const SUFFIXES = ['', 'وأسرته الكريمة', 'وأسرتها الكريمة', 'وحرمه', 'والأسرة الكريمة'];
   const DEFAULT_TPL = 'السلام عليكم ورحمة الله 🤍\n{الاسم}\n\nيسعدنا ويشرفنا دعوتكم لحضور عقد قران\nيوسف & ريم\n\nالجمعة ١ يناير ٢٠٢٧ · الساعة الثالثة عصراً\nجراند هاوس لاونج · الإسكندرية\n\nدعوتكم الخاصة من هنا 👇\n{الرابط}\n\nنتشرف بتأكيد حضوركم من داخل الدعوة 🌸';
-  const FATHER_TPL = 'السلام عليكم ورحمة الله 🤍\n{الاسم}\n\nيتشرف المهندس محمد ابو عبده بدعوتكم لحضور عقد قران كريمته\nريم على يوسف ياسر المنزلاوى\n\nيوم الجمعة ١ يناير ٢٠٢٧ · الساعة الثالثة عصراً\nجراند هاوس لاونج · بحري، الإسكندرية\n\nتفاصيل الدعوة والموقع من هنا 👇\n{الرابط}\n\nحضوركم يسعدنا ويشرفنا 🌸';
+  const FATHER_TPL = 'السلام عليكم ورحمة الله 🤍\n{الاسم}\n\nيتشرف المهندس محمد ابو عبده بدعوتكم لحضور عقد قران\nيوسف ياسر المنزلاوى على كريمته ريم\n\nيوم الجمعة ١ يناير ٢٠٢٧ · الساعة الثالثة عصراً\nجراند هاوس لاونج · بحري، الإسكندرية\n\nتفاصيل الدعوة والموقع من هنا 👇\n{الرابط}\n\nحضوركم يسعدنا ويشرفنا 🌸';
   const tplKey = () => side === 'father' ? 'tpl_father' : 'tpl';
   const defTpl = () => side === 'father' ? FATHER_TPL : DEFAULT_TPL;
 
   // base address of the invitation, works on github.io and later on the custom domain
   const root = location.href.split('?')[0].split('#')[0].replace(/(host|father)\/(index\.html)?$/, '');
-  let side = MODE === 'father' ? 'father' : store.get('side', 'youssef'), title = '', suffix = '', seats = store.get('seats', 2);
+  let side = MODE === 'father' ? 'father' : store.get('side', 'youssef');
+  if (MODE !== 'father' && side === 'father') side = 'youssef';
+  let title = '', suffix = '', seats = store.get('seats', 2);
   const b64 = (t) => btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const fullName = (n, t, s) => [t, n.trim(), s].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
   const linkFor = (sd, display, n) => root + SIDES[sd].path + '/' + (display ? '?g=' + b64(display) + (n && SIDES[sd].seats ? '&n=' + n : '') : '');
@@ -211,7 +212,7 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
 
   const setSide = (s) => {
     side = s; if (MODE !== 'father') store.set('side', s);
-    $('sideY').setAttribute('aria-pressed', s === 'youssef'); $('sideR').setAttribute('aria-pressed', s === 'reem'); $('sideF').setAttribute('aria-pressed', s === 'father');
+    $('sideY').setAttribute('aria-pressed', s === 'youssef'); $('sideR').setAttribute('aria-pressed', s === 'reem'); if ($('sideF')) $('sideF').setAttribute('aria-pressed', s === 'father');
     $('sideHint').textContent = SIDES[s].hint;
     const fa = s === 'father';
     $('seatRow').hidden = fa; $('seatRow').style.display = fa ? 'none' : '';
@@ -220,10 +221,10 @@ details summary{cursor:pointer;font-size:15px;color:var(--gold);padding:6px 0}
     $('tpl').value = store.get(tplKey(), defTpl());
     render(); renderBulk();
   };
-  $('sideY').onclick = () => setSide('youssef'); $('sideR').onclick = () => setSide('reem'); $('sideF').onclick = () => setSide('father');
+  $('sideY').onclick = () => setSide('youssef'); $('sideR').onclick = () => setSide('reem'); if ($('sideF')) $('sideF').onclick = () => setSide('father');
   if (MODE === 'father') {
     $('tabs').style.display = 'none';
-    $('h1').textContent = 'دعوات عقد قران ريم & يوسف'; document.title = 'دعوات المهندس محمد ابو عبده · عقد قران ريم & يوسف';
+    $('h1').textContent = 'دعوات عقد قران يوسف & ريم'; document.title = 'دعوات المهندس محمد ابو عبده · عقد قران يوسف & ريم';
     $('hp').textContent = 'اكتب اسم الضيف، وبعدين اضغط الزرار الأخضر للإرسال على واتساب';
     SIDES.father.hint = 'الدعوة هتوصل باسم حضرتك: المهندس محمد ابو عبده';
   }
